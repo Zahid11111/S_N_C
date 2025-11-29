@@ -1,0 +1,118 @@
+<section class="hero">
+  <div class="hero__grid">
+    <div class="hero__copy">
+      <span class="pill">{{ content.brand.name }}</span>
+      <h1 class="h1">{{ content.brand.tagline }}</h1>
+      <p class="sub">{{ content.brand.sub }}</p>
+
+      <div class="hero__cta">
+        <a class="btn btn--primary" routerLink="/contact" fragment="quote">Request a quote</a>
+        <a class="btn" routerLink="/contact" fragment="consultation">Book a consultation / demo</a>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi" *ngFor="let b of content.benefits">
+          <div class="kpi__k">{{ b.k }}</div>
+          <div class="kpi__v">{{ b.v }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__visual card">
+      <div class="imgPh">
+        HERO IMAGE PLACEHOLDER<br />
+        <small style="opacity:.75">Add: public/images/hero/hero.jpg</small>
+      </div>
+
+      <div class="hero__boxes">
+        <div class="box">
+          <b>Small spaces</b>
+          <div class="muted">100–300m³ • ~25 days refill*</div>
+        </div>
+        <div class="box box--alt">
+          <b>Large spaces</b>
+          <div class="muted">1000–5000m³ • ~15 days refill*</div>
+        </div>
+      </div>
+
+      <div class="tiny">*Depends on settings and model.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="h2">What we do</h2>
+  <p class="sub">Premium hospitality amenities and fragrance products — from Ecocert soaps to diffuser systems.</p>
+
+  <div class="grid-2 cards">
+    <article class="card c">
+      <h3>Hotel &amp; hospitality amenities</h3>
+      <ul>
+        <li>Shampoo</li>
+        <li>Body lotion</li>
+        <li>Shower gel</li>
+        <li>Soaps (Ecocert range)</li>
+      </ul>
+      <a class="btn" routerLink="/products">View products</a>
+    </article>
+
+    <article class="card c">
+      <h3>Fragrance &amp; ambiance</h3>
+      <ul>
+        <li>Scented candles</li>
+        <li>Room mist</li>
+        <li>Reed diffusers (Kapila)</li>
+        <li>Electric scent diffusers</li>
+      </ul>
+      <a class="btn" routerLink="/products">Explore categories</a>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="h2">Featured diffuser solutions</h2>
+
+  <div class="grid-2 feature">
+    <article class="card f">
+      <span class="pill">Option 1</span>
+      <h3>{{ content.diffuserOptions.small.title }}</h3>
+      <p class="sub">
+        Coverage: <b>{{ content.diffuserOptions.small.coverage }}</b><br />
+        Best for: {{ content.diffuserOptions.small.bestFor }}<br />
+        Refill: {{ content.diffuserOptions.small.refill }}
+      </p>
+      <a class="btn btn--primary" routerLink="/solutions">See diffuser systems</a>
+    </article>
+
+    <article class="card f">
+      <span class="pill">Option 2</span>
+      <h3>{{ content.diffuserOptions.large.title }}</h3>
+      <p class="sub">
+        Coverage: <b>{{ content.diffuserOptions.large.coverage }}</b><br />
+        Best for: {{ content.diffuserOptions.large.bestFor }}<br />
+        Refill: {{ content.diffuserOptions.large.refill }}
+      </p>
+      <a class="btn btn--primary" routerLink="/solutions">Get a recommendation</a>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="h2">Trust &amp; proof</h2>
+
+  <div class="grid-2 trust">
+    <div class="card t" *ngFor="let b of content.trustBadges">
+      <div class="t__k">{{ b.label }}</div>
+      <div class="t__v" *ngIf="b.note">{{ b.note }}</div>
+      <!--<div class="imgPh t__ph" *ngIf="!b.logo">LOGO PLACEHOLDER</div>-->
+    </div>
+  </div>
+
+  <div class="banner card">
+    <div>
+      <h3>Tell us your space size — we’ll propose the right diffuser.</h3>
+      <p class="sub">Share the space type + approximate m³ + desired vibe. We’ll recommend the best option.</p>
+    </div>
+    <a class="btn btn--primary" routerLink="/solutions">Start recommendation</a>
+  </div>
+</section>

@@ -1,0 +1,10 @@
+.top { padding: .9rem 0 .25rem; }
+
+.cat { padding: 1.15rem; }
+.cat__ph { margin-bottom: 1rem; min-height: 190px; }
+.cat__t { margin: .2rem 0 .35rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+
+ul { margin: .85rem 0 1rem; padding-left: 1.1rem; color: var(--muted); line-height: 1.7; }
+li { margin: .25rem 0; }
+
+.actions { display: flex; gap: .75rem; flex-wrap: wrap; }

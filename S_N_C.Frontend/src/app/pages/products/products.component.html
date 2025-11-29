@@ -1,0 +1,29 @@
+<section class="top">
+  <span class="pill">Catalog</span>
+  <h1 class="h1">Products &amp; ranges</h1>
+  <p class="sub">
+    Organized into clean categories. Add photos later — cards are ready for images.
+    Each category pushes to “Enquire / Request pricing”.
+  </p>
+</section>
+
+<section class="grid-2">
+  <article class="card cat" *ngFor="let c of content.productCategories">
+    <div class="cat__ph imgPh">
+      PHOTO PLACEHOLDER<br />
+      <small style="opacity:.75">public/images/products/...</small>
+    </div>
+
+    <h2 class="cat__t">{{ c.title }}</h2>
+    <p class="sub">{{ c.description }}</p>
+
+    <ul>
+      <li *ngFor="let it of c.items">{{ it }}</li>
+    </ul>
+
+    <div class="actions">
+      <a class="btn btn--primary" [href]="toEnquiry(c.title)">Enquire / Request pricing</a>
+      <a class="btn" routerLink="/contact" fragment="quote">Request a quote</a>
+    </div>
+  </article>
+</section>

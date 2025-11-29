@@ -1,0 +1,120 @@
+<section class="top">
+  <span class="pill">Scent Diffuser Systems</span>
+  <h1 class="h1">Sell the feeling. Deliver the solution.</h1>
+  <p class="sub">
+    Choose the right diffuser based on your space volume and use-case. We’ll also help you select the ideal scent vibe
+    and schedule intensity by time of day.
+  </p>
+</section>
+
+<section class="grid-2">
+  <article class="card opt">
+    <h2>{{ content.diffuserOptions.small.title }}</h2>
+    <div class="meta">
+      <div><b>Coverage:</b> {{ content.diffuserOptions.small.coverage }}</div>
+      <div><b>Best for:</b> {{ content.diffuserOptions.small.bestFor }}</div>
+      <div><b>Refill:</b> {{ content.diffuserOptions.small.refill }}</div>
+    </div>
+    <div class="option__image">
+  <img
+    src="../assets/images/Picture4.png"
+    alt="Small area scent diffuser"
+    loading="lazy"
+  />
+</div>
+    <a class="btn btn--primary" routerLink="/contact" fragment="quote">Request pricing</a>
+  </article>
+
+  <article class="card opt">
+    <h2>{{ content.diffuserOptions.large.title }}</h2>
+    <div class="meta">
+      <div><b>Coverage:</b> {{ content.diffuserOptions.large.coverage }}</div>
+      <div><b>Best for:</b> {{ content.diffuserOptions.large.bestFor }}</div>
+      <div class="muted"><b>Features:</b></div>
+      <ul>
+        <li *ngFor="let f of content.diffuserOptions.large.features">{{ f }}</li>
+      </ul>
+      <div><b>Refill:</b> {{ content.diffuserOptions.large.refill }}</div>
+    </div>
+    <div class="option__image">
+  <img
+    src="assets/images/Picture4.png"
+    alt="Large area scent diffuser"
+    loading="lazy"
+  />
+</div>
+    <a class="btn btn--primary" routerLink="/contact" fragment="quote">Request pricing</a>
+  </article>
+</section>
+
+<section class="section">
+  <h2 class="h2">How it works</h2>
+  <div class="grid-3 steps">
+    <div class="card step" *ngFor="let s of content.howItWorks; index as i">
+      <div class="num">{{ i + 1 }}</div>
+      <div class="step__t">{{ s.title }}</div>
+      <div class="step__d">{{ s.desc }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="h2">Get a recommendation (mini form)</h2>
+
+  <div class="grid-2">
+    <form class="card form" [formGroup]="form" (ngSubmit)="getRecommendation()">
+      <div class="row">
+        <label class="field">
+          Space type
+          <select class="select" formControlName="spaceType">
+            <option>Reception</option>
+            <option>Toilets</option>
+            <option>Office</option>
+            <option>Showroom</option>
+            <option>Lobby</option>
+            <option>Open-plan office</option>
+            <option>Other</option>
+          </select>
+        </label>
+
+        <label class="field">
+          Approx. size (m³)
+          <input class="input" formControlName="volume" placeholder="e.g., 220 or 1200" />
+        </label>
+      </div>
+
+      <label class="field">
+        Desired vibe
+        <select class="select" formControlName="vibe">
+          <option>Fresh & clean</option>
+          <option>Lavender calm</option>
+          <option>Eucalyptus focus</option>
+          <option>Citrus energizing</option>
+          <option>Warm & luxury</option>
+          <option>Custom</option>
+        </select>
+      </label>
+
+      <div class="actions">
+        <button class="btn btn--primary" type="submit" [disabled]="form.invalid">Get recommendation</button>
+        <a class="btn" routerLink="/contact" fragment="consultation">Book a demo</a>
+      </div>
+
+      <div class="note muted">*Recommendation is indicative. Final model depends on layout and airflow.</div>
+    </form>
+
+    <aside class="card rec">
+      <h3>Recommendation result</h3>
+
+      <div class="empty" *ngIf="!recommendation">
+        Fill the mini form to get the best diffuser option for your space.
+      </div>
+
+      <div class="result" *ngIf="recommendation">
+        <div class="pill">{{ recommendation.option }} configuration</div>
+        <p class="sub" style="margin-top:.65rem">{{ recommendation.message }}</p>
+        <a class="btn btn--primary" routerLink="/contact" fragment="quote">Request a quote</a>
+      </div>
+    </aside>
+  </div>
+</section>
