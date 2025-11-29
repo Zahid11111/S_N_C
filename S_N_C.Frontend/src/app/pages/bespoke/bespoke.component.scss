@@ -1,0 +1,16 @@
+.top { padding: .9rem 0 .25rem; }
+
+.p { padding: 1.15rem; }
+ol { margin: .75rem 0 1rem; padding-left: 1.25rem; color: var(--muted); line-height: 1.75; }
+li { margin: .35rem 0; }
+
+.palette { margin-top: .75rem; }
+.chip {
+  padding: .75rem .9rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: rgba(18,16,28,0.45);
+  font-weight: 850;
+  color: rgba(245,243,255,0.84);
+}
+.actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: .9rem; }

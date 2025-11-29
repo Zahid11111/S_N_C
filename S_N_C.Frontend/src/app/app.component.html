@@ -1,0 +1,30 @@
+<app-navbar></app-navbar>
+
+<main class="page">
+  <div class="container">
+    <router-outlet></router-outlet>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <div class="footer__logo">S</div>
+      <div>
+        <div class="footer__name">Scents &amp; Care</div>
+        <div class="footer__tag">Elevating Experiences Through Scent</div>
+      </div>
+    </div>
+
+    <nav class="footer__links">
+      <a routerLink="/solutions">Solutions</a>
+      <a routerLink="/products">Products</a>
+      <a routerLink="/bespoke">Bespoke</a>
+      <a routerLink="/gifting">Gifting</a>
+      <a routerLink="/about">About</a>
+      <a routerLink="/contact">Contact</a>
+    </nav>
+
+    <div class="footer__copy">© {{ year }} Scents &amp; Care</div>
+  </div>
+</footer>

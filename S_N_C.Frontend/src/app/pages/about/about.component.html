@@ -1,0 +1,44 @@
+<section class="top">
+  <span class="pill">About</span>
+  <h1 class="h1">About &amp; Sustainability</h1>
+  <p class="sub">
+    Built for brand enhancement with local support. We focus on quality, flexibility and responsible product options
+    including an Ecocert-certified range.
+  </p>
+</section>
+<div class="page-hero">
+  <img
+    src="assets/images/Picture3.jpg"
+    alt="Ingredients and formulation"
+    loading="lazy"
+  />
+  <div class="page-hero__overlay">
+    <h1>About Scents & Care</h1>
+    <p>Local manufacturing. Quality assurance. Ecocert positioning.</p>
+  </div>
+</div>
+<section class="grid-2">
+  <article class="card p">
+    <h2 class="h2">Brand story</h2>
+    <p class="sub">
+      Scents &amp; Care creates fragranced products and scenting solutions for hospitality and business environments.
+      Our goal: elevate experiences through scent — welcoming atmospheres, stronger identity, and memorable spaces.
+    </p>
+    <div class="imgPh">FACTORY / TEAM PHOTO PLACEHOLDER</div>
+  </article>
+
+  <article class="card p">
+    <h2 class="h2">Certifications &amp; credibility</h2>
+
+    <div class="grid-2 badges">
+      <div class="card b" *ngFor="let t of content.trustBadges">
+        <b>{{ t.label }}</b>
+        <div class="muted" *ngIf="t.note">{{ t.note }}</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      Why partner with us: local support • quality assurance • flexibility • brand enhancement.
+    </div>
+  </article>
+</section>

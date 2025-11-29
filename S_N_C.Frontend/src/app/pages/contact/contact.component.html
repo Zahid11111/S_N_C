@@ -1,0 +1,89 @@
+<section class="top">
+  <h1>Contact / Request a Quote</h1>
+  <p>Tell us a bit about your space — we’ll recommend the right diffuser option and model.</p>
+</section>
+
+<section class="grid">
+  <form class="card form" (ngSubmit)="submit()" #f="ngForm">
+    <div class="row">
+      <label>
+        Full name
+        <input name="fullName" [(ngModel)]="model.fullName" required />
+      </label>
+
+      <label>
+        Email
+        <input name="email" [(ngModel)]="model.email" type="email" required />
+      </label>
+    </div>
+
+    <div class="row">
+      <label>
+        Company
+        <input name="company" [(ngModel)]="model.company" />
+      </label>
+
+      <label>
+        Phone
+        <input name="phone" [(ngModel)]="model.phone" />
+      </label>
+    </div>
+
+    <div class="row">
+      <label>
+        Space type
+        <select name="spaceType" [(ngModel)]="model.spaceType" required>
+          <option>Reception</option>
+          <option>Toilets</option>
+          <option>Office</option>
+          <option>Showroom</option>
+          <option>Lobby</option>
+          <option>Open Space</option>
+          <option>Other</option>
+        </select>
+      </label>
+
+      <label>
+        Approx. volume (m³)
+        <input name="volume" [(ngModel)]="model.volume" placeholder="e.g., 220 or 1200" required />
+      </label>
+    </div>
+
+    <label>
+      Message (optional)
+      <textarea name="message" [(ngModel)]="model.message" rows="4" placeholder="Any constraints, scent preferences, operating hours…"></textarea>
+    </label>
+
+    <div class="actions">
+      <button class="btn btn--primary" type="submit" [disabled]="f.invalid">Send</button>
+      <a class="btn" routerLink="/options">View Options</a>
+    </div>
+
+    <div class="sent card" *ngIf="sent">
+      <b>Message prepared ✅</b>
+      <p>
+        This is currently front-end only. Next step: connect this to your backend API (email/CRM).
+      </p>
+    </div>
+  </form>
+
+  <aside class="card side">
+    <h3>Quick guide</h3>
+    <div class="mini">
+      <div class="mini__k">Option 1</div>
+      <div class="mini__v">100–300m³ (small areas) • ~25 days refill*</div>
+    </div>
+    <div class="mini">
+      <div class="mini__k">Option 2</div>
+      <div class="mini__v">1000–5000m³ (large areas) • ~15 days refill*</div>
+    </div>
+
+    <div class="small">
+      *Depends on settings and model.
+    </div>
+
+    <div class="callout">
+      Want us to recommend intensity schedules (morning vs afternoon)? Put it in the message.
+    </div>
+  </aside>
+</section>
