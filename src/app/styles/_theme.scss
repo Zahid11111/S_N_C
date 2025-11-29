@@ -1,0 +1,51 @@
+:root {
+  --bg: #06060b;
+  --bg2: #0a0a12;
+
+  --card: rgba(18, 16, 28, 0.72);
+  --card2: rgba(24, 20, 40, 0.60);
+  --border: rgba(168, 145, 255, 0.18);
+
+  --text: #f5f3ff;
+  --muted: rgba(245, 243, 255, 0.72);
+
+  --p1: #a26bff;
+  --p2: #6a2dff;
+
+  --grad: linear-gradient(135deg, var(--p1) 0%, var(--p2) 100%);
+  --shadow: 0 22px 70px rgba(0, 0, 0, 0.60);
+
+  --ring: 0 0 0 6px rgba(162, 107, 255, 0.14);
+  --nav-h: 74px;
+}
+
+
+.card {
+  background: color-mix(in srgb, var(--card) 75%, transparent);
+  border: 1px solid color-mix(in srgb, var(--card-border) 70%, transparent);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--card-border) 70%, transparent);
+  background: color-mix(in srgb, var(--card) 65%, transparent);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform 150ms ease, filter 150ms ease;
+}
+
+.btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+.btn--primary {
+  background: var(--grad);
+  border-color: transparent;
+}
